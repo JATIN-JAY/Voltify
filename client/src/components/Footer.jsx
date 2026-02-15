@@ -9,10 +9,10 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">S</span>
+                <span className="text-white font-bold">EB</span>
               </div>
               <div>
-                <div className="text-lg font-semibold text-gray-900">ShopHub</div>
+                <div className="text-lg font-semibold text-gray-900">ElectroBazar</div>
                 <p className="text-sm text-gray-500">Premium gadgets, thoughtful design.</p>
               </div>
             </div>
@@ -70,7 +70,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-8 border-t border-gray-100 text-sm text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p>© {new Date().getFullYear()} ShopHub, Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ElectroBazar, Inc. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-gray-700">Terms</a>
             <a href="#" className="hover:text-gray-700">Privacy</a>

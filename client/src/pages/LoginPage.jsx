@@ -1,7 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
-import { GoogleLogin } from '@react-oauth/google';
 import { CartContext } from '../context/CartContext';
 
 export default function LoginPage() {
@@ -15,31 +14,6 @@ export default function LoginPage() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleGoogleSuccess = async (credentialResponse) => {
-    setError('');
-    setLoading(true);
-
-    try {
-      const response = await api.post('/auth/google-login', {
-        token: credentialResponse.credential
-      });
-      const userData = {
-        ...response.data.user,
-        token: response.data.token,
-      };
-      loginUser(userData);
-      navigate('/');
-    } catch (err) {
-      setError(err.response?.data?.message || 'Google login failed');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGoogleError = () => {
-    setError('Google login failed. Please try again.');
   };
 
   const handleSubmit = async (e) => {
@@ -68,7 +42,7 @@ export default function LoginPage() {
         <div className="bg-white rounded-2xl shadow-apple-lg p-8 space-y-6">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>
-            <p className="text-gray-600">Log in to your ShopHub account</p>
+            <p className="text-gray-600">Log in to your ElectroBazar account</p>
           </div>
 
           {error && (
@@ -136,25 +110,6 @@ export default function LoginPage() {
               {loading ? 'Logging in...' : 'Login'}
             </button>
           </form>
-
-          <div className="relative py-2">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">Or continue with</span>
-            </div>
-          </div>
-
-          <div className="flex justify-center">
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={handleGoogleError}
-              useOneTap
-              theme="outline"
-              size="large"
-            />
-          </div>
 
           <p className="text-center text-gray-600">
             Don't have an account?{' '}
